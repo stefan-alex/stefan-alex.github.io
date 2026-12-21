@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* ===== COMPLETEAZA AICI: pune linkul intre ghilimele. Ce ramane gol nu apare pe site. ===== */
+const LINKS = {
+  "LinkedIn": "",
+  "ORCID":    "",
+  "Scopus":   "",
+  "Google Scholar": "",
+  "Email":    ""
+};
+/* ========================================================================================== */
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stefan Alexandru | Smart grid cybersecurity</title>
 <meta name="description" content="Stefan Alexandru, electrical engineer and PhD student in Bucharest: smart grid cybersecurity, IEC 61850 communications and railway power supply.">
@@ -21,7 +32,12 @@ h3{font-size:1.45rem}
 p{margin:0}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
-.brand{font-weight:600;text-decoration:none}
+.brand{font-weight:600;text-decoration:none;display:flex;gap:12px;align-items:center;line-height:1.3}
+.brand i{font:1.3rem var(--serif);background:var(--accent);color:#fff;width:44px;height:44px;display:grid;place-items:center}
+.brand small{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+.field{font-weight:600;font-size:.95rem;color:var(--muted);margin-bottom:18px}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px;font-size:.94rem}
+.links a:hover{color:var(--accent)}
 nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.94rem}
 nav a{text-decoration:none;padding:4px 0}
 nav a:hover{color:var(--accent);text-decoration:underline}
@@ -34,8 +50,9 @@ nav a:hover{color:var(--accent);text-decoration:underline}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 figure{margin:0;border:1px solid var(--line);padding:12px}
 .photo{aspect-ratio:1;background:var(--soft);display:grid;place-items:center;font:5.5rem var(--serif);color:var(--accent);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}
-figcaption{background:var(--deep);color:#fff;padding:12px 16px;font-size:.88rem}
+.photo{position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;background:var(--deep);color:#fff;padding:12px 16px;font-size:.88rem}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:26px 0;gap:24px}
 .facts strong{display:block;font:400 2.4rem/1.2 var(--serif)}
 .facts span{font-size:.92rem;color:var(--muted)}
@@ -67,7 +84,7 @@ footer{padding:30px 0;font-size:.88rem;color:var(--muted)}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="#top">Stefan Alexandru</a>
+  <a class="brand" href="#top"><i aria-hidden="true">SA</i><span>Stefan Alexandru<small>Research and engineering profile</small></span></a>
   <nav aria-label="Main">
     <a href="#research">Research</a>
     <a href="#projects">Projects</a>
@@ -81,6 +98,7 @@ footer{padding:30px 0;font-size:.88rem;color:var(--muted)}
 <div class="wrap">
   <div class="hero">
     <div>
+      <p class="field">Electrical engineering · Research · Railway power supply</p>
       <h1>Stefan<br>Alexandru</h1>
       <p class="role">Electrical engineer · PhD student</p>
       <p class="lead">I research the cybersecurity and resilience of smart grids at the National University of Science and Technology POLITEHNICA Bucharest, and work on railway power supply at Hitachi Rail.</p>
@@ -88,12 +106,12 @@ footer{padding:30px 0;font-size:.88rem;color:var(--muted)}
         <a class="btn main" href="#projects">See projects</a>
         <a class="btn" href="https://github.com/stefan-alex">GitHub</a>
       </div>
+      <div class="links"></div>
     </div>
     <figure>
-      <!-- PHOTO: upload portrait.jpg, then replace SA below with:
-           <img src="portrait.jpg" alt="Stefan Alexandru"> -->
-      <div class="photo">SA</div>
-      <figcaption>Bucharest, Romania</figcaption>
+      <!-- Poza: incarca un fisier numit exact portrait.jpg langa index.html. Pana atunci apar initialele. -->
+      <div class="photo">SA<img src="portrait.jpg" alt="Stefan Alexandru" onerror="this.remove()"></div>
+      <figcaption><span>Faculty of Electrical Engineering</span><span>Bucharest, Romania</span></figcaption>
     </figure>
   </div>
   <div class="facts">
@@ -137,17 +155,27 @@ footer{padding:30px 0;font-size:.88rem;color:var(--muted)}
 
 <section id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p>Find my work on GitHub, or get in touch there.</p>
+  <p>Find my work and professional profiles here.</p>
   <div class="buttons">
     <a class="btn main" href="https://github.com/stefan-alex">GitHub</a>
-    <!-- LINKS: complete and move outside this comment
-    <a class="btn" href="https://orcid.org/YOUR-ID">ORCID</a>
-    <a class="btn" href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a>
-    <a class="btn" href="mailto:YOUR-EMAIL">Email</a>
-    -->
   </div>
+  <div class="links"></div>
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 Stefan Alexandru</div></footer>
+<script>
+document.querySelectorAll(".links").forEach(box => {
+  for (const [name, value] of Object.entries(LINKS)) {
+    let url = value.trim();
+    if (!url) continue;
+    if (name === "Email") url = "mailto:" + url.replace(/^mailto:/, "");
+    else if (!/^https?:\/\//.test(url)) url = "https://" + url;
+    const a = document.createElement("a");
+    a.href = url; a.textContent = name;
+    box.append(a);
+  }
+  if (!box.children.length) box.remove();
+});
+</script>
 </body>
 </html>
